@@ -1,49 +1,225 @@
-# FaceOnLive — ID Recognition SDK for iOS
+<!-- faceonlive-brand:start -->
+<p align="center">
+  <a href="https://faceonlive.com/"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/faceonlive-banner.svg" alt="FaceOnLive" width="288" height="100"></a>
+</p>
 
-On-device ID document recognition (OCR, MRZ, and portrait extraction) for iOS. Scan passports, national ID cards, and driver's licenses entirely on the device.
+<p align="center">
+<a href="https://solutions.faceonlive.si/docs"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/buttons/docs.svg" alt="Read the docs" width="137" height="28"></a>&nbsp;
+<a href="https://huggingface.co/FaceOnLive"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/buttons/demos.svg" alt="Try live demos" width="142" height="28"></a>&nbsp;
+<a href="https://faceonlive.com/contacts/"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/buttons/evaluation.svg" alt="Request evaluation" width="152" height="28"></a>
+<br>
+<a href="https://faceonlive.com/" title="FaceOnLive website"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/faceonlive.svg" alt="FaceOnLive website" width="24" height="24"></a>&ensp;
+<a href="mailto:contact@faceonlive.com" title="Email FaceOnLive"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/email.svg" alt="Email FaceOnLive" width="24" height="24"></a>&ensp;
+<a href="https://www.linkedin.com/company/faceonlive-sdk/" title="FaceOnLive on LinkedIn"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/linkedin.svg" alt="FaceOnLive on LinkedIn" width="24" height="24"></a>&ensp;
+<a href="https://x.com/face_on_live" title="FaceOnLive on X"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/x.svg" alt="FaceOnLive on X" width="24" height="24"></a>&ensp;
+<a href="https://huggingface.co/FaceOnLive" title="FaceOnLive on Hugging Face"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/icons/huggingface.svg" alt="FaceOnLive on Hugging Face" width="24" height="24"></a>
+<br>
+<a href="https://solutions.faceonlive.si/"><img src="https://raw.githubusercontent.com/FaceOnLive/.github/main/profile/assets/agent-solutions-badge.png" alt="Agent Solutions" width="168" height="23" align="absmiddle"></a>&nbsp;
+Self-hosted identity checks for AI agents via MCP and REST.
+</p>
 
-> Part of the [FaceOnLive](https://faceonlive.com) on-premises biometric SDK suite.
+<p align="center"><sub><b>ID card, passport and driver license recognition for iOS: OCR, MRZ reading and ID document liveness detection. On-premise / on-device, fully offline. FaceOnLive.</b></sub></p>
+
+> Part of the [FaceOnLive](https://faceonlive.com) on-premises identity verification suite · [solutions.faceonlive.si](https://solutions.faceonlive.si) · [ID-Card-Passport-Recognition-SDK-iOS on GitHub](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-iOS)
+<!-- faceonlive-brand:end -->
+
+# FaceOnLive ID Card, Passport & Driver License Recognition SDK for iOS — OCR, MRZ & Document Liveness
+
+> **Ready in ~10 minutes (after framework download):**
+> Unzip `docsdk.framework.zip` into this folder → Run on a phone
+> Jump: [Get the framework](#get-the-framework-docsdkframework) · [Run the demo](#run-the-demo) · [Setup (your own app)](#setup-your-own-app) · [About SDK](#about-sdk)
 
 ## Features
-- Extract text fields, MRZ, and the portrait photo from an ID.
-- On-device and offline — no data leaves the phone.
-- Camera and photo-library input; structured JSON output.
 
-## Requirements
-| | |
-|---|---|
-| Min iOS | 13.0+ |
-| Language | Swift |
-| IDE | Xcode 14+ |
-| Framework | `idsdk.framework` (included) |
+| Feature                             | Supported |
+| ----------------------------------- | --------- |
+| ID Card / Passport / Driver License | ✓         |
+| MRZ / Barcode / QR / OCR            | ✓         |
+| Document detection & classification | ✓         |
+| Auto-capture & image quality        | ✓         |
 
-## Setup
-1. Open the project in **Xcode**.
-2. Get a license key — free trial at **https://faceonlive.com**.
-3. In `IDCardRecognition/ViewController.swift`, replace `<YOUR_LICENSE_KEY>` in `IDSDK.setActivation(...)`.
-4. Build and run on a device.
+## Before you start
 
-## Quick start
-```swift
-var ret = IDSDK.setActivation("<YOUR_LICENSE_KEY>")
-if ret == SDK_SUCCESS.rawValue {
-    ret = IDSDK.initSDK()
-}
+| Step | What you need                                                                                                                                                                            |
+| ---- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 1    | Xcode 15+ and a **real device** (simulator is not recommended)                                                                                                                           |
+| 2    | `docsdk.framework` in this folder — see [Get the framework](#get-the-framework-docsdkframework)                                                                                          |
+| 3    | Demo license is already in the repo (`licenseKey` for `com.facesdk.documentreader.app`). Request a new key only if you change the bundle identifier — see [SDK License](#sdk-license) |
 
-let json = IDSDK.idcardRecognition(image)   // JSON string with recognized fields
+You can run the sample app as-is. Camera and gallery unlock when the status bar shows **Ready**.
+
+### System requirements
+
+| Item   | Minimum                  | Recommended                                  |
+| ------ | ------------------------ | -------------------------------------------- |
+| iOS    | 13.0                     | 16 or newer                                  |
+| Device | iPhone with A12 or newer | Recent iPhone                                |
+| RAM    | 4 GB                     | 6 GB or more                                 |
+| Camera | Rear camera              | Auto-focus, 1080p                            |
+| Device | Physical device          | Same; simulator is not for camera            |
+
+## Get the framework (`docsdk.framework`)
+
+`docsdk.framework` is a header stub on GitHub because the binary is too large. On Drive it is shipped as `**docsdk.framework.zip**` — unzip after you download.
+
+### Where to download
+
+**DocumentReader-iOS-App runtime (Google Drive)** — file: `docsdk.framework.zip`
+
+### How to place it
+
+1. Clone this repo (if you have not already):
+
+```bash
+cd ID-Document-Recognition-LivenessDetection-iOS
 ```
 
-## API reference
-| Method | Description | Returns |
-|---|---|---|
-| `setActivation(license)` | Activate with your license key. | `SDK_SUCCESS` or error |
-| `initSDK()` | Load the recognition models. | `SDK_SUCCESS` or error |
-| `idcardRecognition(image)` | Recognize an ID document in the image. | JSON string, or `nil` |
+1. Download `**docsdk.framework.zip**` from the Drive folder.
+2. **Unzip** it (double-click in Finder, or `unzip docsdk.framework.zip`). You should get a `docsdk.framework` folder — not the `.zip`.
+3. Put `**docsdk.framework**` **here** (repo root, next to `DocumentReader.xcodeproj` — not in a nested folder, and not the zip file):
 
-**Result JSON:** `Document Name`, `Issuing State Code`, `Full Name`, `MRZ`, and an `Images` object with base64 `Portrait` and `Document` crops.
+```text
+ID-Document-Recognition-iOS/
+├── DocumentReader.xcodeproj
+├── DocumentReader/
+└── docsdk.framework/                 ← unzipped (not .zip; engine is nested as Frameworks/dcfcore.framework)
+```
 
-## License & support
-Requires a valid license key — get one at **[faceonlive.com](https://faceonlive.com)**. Never commit your key. Questions: contact@faceonlive.com
+If unzip creates `docsdk.framework` in Downloads, move that folder into this repo. You can delete the `.zip` afterward.
 
-## 📦 Full SDK download
-This repository contains the source/demo code only. Download the complete SDK — engine libraries and models, with full project structure — from the [Releases](../../releases) page and extract it over this project.
+## Run the demo
+
+1. Open **DocumentReader.xcodeproj** in Xcode.
+2. Set your **Team** for signing. Bundle ID is `com.facesdk.documentreader.app`.
+3. Run on a device. The demo already has a valid `licenseKey` for `com.facesdk.documentreader.app`.
+
+The **status bar** at the bottom of the home screen is the SDK status (`Loading native SDK…` → `Ready`). Camera and From Gallery stay disabled until it shows **Ready**. Home tiles are **Camera** | **From Gallery** on the first row and **About** full-width below, centered above the status bar. Camera shows the live overlay; tap **Capture** when the score is ready (≥ 50%).
+
+## SDK License
+
+Licenses are **offline** and bound to your app identifier.
+
+The sample app already includes a valid key for `com.facesdk.documentreader.app`. You only need a new key if you use a different bundle identifier.
+
+### How to get a license
+
+Please contact FaceOnLive to get the license.
+
+## Setup (your own app)
+
+You only need `docsdk.framework` and `DocSDK`. You do not need this demo’s `ViewController` / `CameraViewController`.
+
+1. Copy `docsdk.framework` into your project root.
+2. In Xcode: **General → Frameworks, Libraries, and Embedded Content** → add it (Embed & Sign).
+3. Add a bridging header (Swift):
+
+```objc
+#import <docsdk/DocSDK.h>
+```
+
+Project Navigator → Build Settings → Swift Compiler - General → **Objective-C Bridging Header**.
+
+The license is bound to **your** bundle identifier. Request a key for that id, not the demo’s.
+
+Call `initSDK` and all process methods **off the main thread**.
+
+## About SDK
+
+```swift
+// Bridging header: #import <docsdk/DocSDK.h>
+```
+
+Call `initSDK` and process methods **off the main thread**. `0` = `DocSDKSuccess`. Process methods return JSON.
+
+### Activate and init
+
+```swift
+DispatchQueue.global(qos: .userInitiated).async {
+    var ret = DocSDK.setActivation("FP1.…")
+    if ret == 0 {
+        ret = DocSDK.initSDK()
+    }
+}
+```
+
+### Gallery — one image
+
+```swift
+let json = DocSDK.recognize(image)
+```
+
+### Gallery — front and back
+
+```swift
+let json = DocSDK.recognizeFront(front, back: back, authenticity: true) // back may be nil
+```
+
+### Camera overlay (no OCR)
+
+```swift
+let json = DocSDK.locateDocument(frame)
+let data = Data(json.utf8)
+let obj = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any]
+let score = obj?["score"] as? Double ?? 0
+let corners = (obj?["position"] as? [String: Any])?["corners"]
+```
+
+### Camera capture (OCR)
+
+```swift
+let json = DocSDK.recognize(still)
+```
+
+### Document authenticity (optional)
+
+```swift
+let json = DocSDK.documentAuthenticity(image)
+```
+
+### Unload
+
+```swift
+DocSDK.deinitSDK()
+```
+
+### Result JSON
+
+```json
+{
+  "errorCode": 0,
+  "documentName": "United States - California Driving License (2017) Real",
+  "ocr": { "dateOfBirth": "…" },
+  "mrz": { },
+  "barcode": { },
+  "images": [ { "name": "Portrait", "image": "<jpeg-base64>" } ]
+}
+```
+
+### SDK codes
+
+| Code | Constant               | Status             |
+| ---- | ---------------------- | ------------------ |
+| 0    | `DocSDKSuccess`        | Activate / init OK |
+| 1    | `DocSDKLicenseInvalid` | Invalid license    |
+| 2    | `DocSDKLicenseExpired` | Expired license    |
+| 3    | `DocSDKNotActivated`   | Not activated      |
+| 4    | `DocSDKInitFailed`     | Init failed        |
+
+---
+
+<!-- faceonlive-footer:start -->
+---
+
+## More from FaceOnLive
+
+| Product | Platforms |
+| ------- | --------- |
+| **Face Recognition + Liveness** | [Android](https://github.com/FaceOnLive/Face-Recognition-SDK-Android) · [iOS](https://github.com/FaceOnLive/Face-Recognition-SDK-iOS) · [Flutter](https://github.com/FaceOnLive/Face-Recognition-SDK-Flutter) · [Linux](https://github.com/FaceOnLive/Face-Recognition-SDK-Linux) · [Windows](https://github.com/FaceOnLive/Face-Recognition-SDK-Windows) · [.NET](https://github.com/FaceOnLive/Face-Recognition-SDK-Windows-DotNet) |
+| **Face Liveness Detection (anti-spoofing)** | [Android](https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-Android) · [iOS](https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-iOS) · [Linux](https://github.com/FaceOnLive/Face-Liveness-Detection-SDK-Linux) |
+| **ID Card, Passport & Driver License** | [Android](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Android) · [iOS](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-iOS) · [Flutter](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Flutter) · [Linux](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Linux) · [Windows](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-Windows) |
+| **ID Document Liveness** | [Linux](https://github.com/FaceOnLive/ID-Document-Liveness-Detection-SDK-Linux) |
+| **DeepFake Detection** | [Linux](https://github.com/FaceOnLive/DeepFake-Detection-SDK-Linux) |
+| **AI agents & MCP** | [IDV-Agent](https://github.com/FaceOnLive/IDV-Agent) · [solutions.faceonlive.si](https://solutions.faceonlive.si) |
+
+**Website** [faceonlive.com](https://faceonlive.com) · **Docs** [solutions.faceonlive.si/docs](https://solutions.faceonlive.si/docs) · **Demos** [Hugging Face](https://huggingface.co/FaceOnLive) · **Contact** [contact@faceonlive.com](mailto:contact@faceonlive.com) · [LinkedIn](https://www.linkedin.com/company/faceonlive-sdk/) · [X](https://x.com/face_on_live)
+<!-- faceonlive-footer:end -->
