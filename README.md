@@ -25,6 +25,34 @@ Self-hosted identity checks for AI agents via MCP and REST.
 
 # FaceOnLive ID Card, Passport & Driver License Recognition SDK for iOS — OCR, MRZ & Document Liveness
 
+<!-- faceonlive-overview:start -->
+<p align="center">
+<img src="https://img.shields.io/badge/platform-iOS-7A5BC4?style=flat-square&logo=apple&logoColor=white" alt="badge">
+<img src="https://img.shields.io/badge/runs-100%25_offline-2A1E3D?style=flat-square" alt="badge">
+<img src="https://img.shields.io/badge/by-FaceOnLive-EC8A3A?style=flat-square" alt="badge">
+</p>
+
+On-device **ID card, passport and driver license recognition SDK for iOS**: OCR, MRZ reading and ID document liveness detection, fully offline.
+
+| | |
+| --- | --- |
+| **Platform** | iOS |
+| **Integration** | framework · Swift |
+| **Deployment** | On-device — runs inside your app, no backend needed |
+| **Website** | [faceonlive.com](https://faceonlive.com) · [solutions.faceonlive.si](https://solutions.faceonlive.si) |
+
+### Highlights
+
+- **Document recognition** — ID cards, passports and driver licenses
+- **Data extraction** — OCR, MRZ, barcode and QR fields
+- **ID document liveness** — screening for copies and screen replays
+- **Private by design** — offline, no cloud calls; documents stay on your device or server
+
+### Use cases
+
+eKYC / KYC onboarding · bank, fintech and telecom account opening · hotel, airport and visitor registration · age-restricted sales · document fraud screening.
+<!-- faceonlive-overview:end -->
+
 > **Ready in ~10 minutes (after framework download):**
 > Unzip `docsdk.framework.zip` into this folder → Run on a phone
 > Jump: [Get the framework](#get-the-framework-docsdkframework) · [Run the demo](#run-the-demo) · [Setup (your own app)](#setup-your-own-app) · [About SDK](#about-sdk)
@@ -60,26 +88,26 @@ You can run the sample app as-is. Camera and gallery unlock when the status bar 
 
 ## Get the framework (`docsdk.framework`)
 
-`docsdk.framework` is a header stub on GitHub because the binary is too large. On Drive it is shipped as `**docsdk.framework.zip**` — unzip after you download.
+`docsdk.framework` is a header stub on GitHub because the binary is too large. The release ships it as `docsdk.framework.zip` — unzip after you download.
 
 ### Where to download
 
-**DocumentReader-iOS-App runtime (Google Drive)** — file: `docsdk.framework.zip`
+**Download `docsdk.framework.zip` from [Releases](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-iOS/releases)**
 
 ### How to place it
 
 1. Clone this repo (if you have not already):
 
 ```bash
-cd ID-Document-Recognition-LivenessDetection-iOS
+cd ID-Card-Passport-Recognition-SDK-iOS
 ```
 
-1. Download `**docsdk.framework.zip**` from the Drive folder.
+1. Download `**docsdk.framework.zip**` from [Releases](https://github.com/FaceOnLive/ID-Card-Passport-Recognition-SDK-iOS/releases).
 2. **Unzip** it (double-click in Finder, or `unzip docsdk.framework.zip`). You should get a `docsdk.framework` folder — not the `.zip`.
 3. Put `**docsdk.framework**` **here** (repo root, next to `DocumentReader.xcodeproj` — not in a nested folder, and not the zip file):
 
 ```text
-ID-Document-Recognition-iOS/
+ID-Card-Passport-Recognition-SDK-iOS/
 ├── DocumentReader.xcodeproj
 ├── DocumentReader/
 └── docsdk.framework/                 ← unzipped (not .zip; engine is nested as Frameworks/dcfcore.framework)
